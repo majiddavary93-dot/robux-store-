@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فروشگاه روباکس</title>
+<style>
+body {
+  background: #151515;
+  color: white;
+  font-family: Tahoma;
+  text-align: center;
+}
+h1 { color: gold; }
+.item {
+  background: #292929;
+  padding: 20px;
+  margin: 15px;
+  border-radius: 15px;
+}
+button {
+  background: gold;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 5px;
+}
+</style>
+</head>
+<body>
+<h1>💎 فروشگاه روباکس</h1>
+<p>فروشگاه آزمایشی</p>
+
+<div id="products"></div>
+
+<div class="item" id="cart">
+  <h2>🛒 سبد خرید</h2>
+  <p id="total">0 تومان</p>
+  <button onclick="checkout()">تأیید و پرداخت</button>
+  <button onclick="cancelOrder()">رد</button>
+</div>
+
+<script>
+let total = 0;
+const products = document.getElementById("products");
+
+for (const n of [10, 20, 30, 40, 50, 100, 1000]) {
+  products.innerHTML += `
+    <div class="item">
+      <h2>💎 ${n} Robux</h2>
+      <p>${(n * 4000).toLocaleString()} تومان</p>
+      <button onclick="buy(${n})">افزودن به سبد</button>
+    </div>`;
+}
+
+function buy(n) {
+  total += n * 4000;
+  document.getElementById("total").innerText =
+    total.toLocaleString() + " تومان";
+  document.getElementById("cart").scrollIntoView();
+}
+
+function checkout() {
+  if (total === 0) {
+    alert("سبد خرید خالی است");
+    return;
+  }
+  alert("این فروشگاه آزمایشی است و پرداخت واقعی ندارد.");
+}
+
+function cancelOrder() {
+  total = 0;
+  document.getElementById("total").innerText = "0 تومان";
+}
+</script>
+</body>
+</html>
